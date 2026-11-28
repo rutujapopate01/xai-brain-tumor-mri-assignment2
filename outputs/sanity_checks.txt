@@ -1,0 +1,78 @@
+=== Check 1: LRP sanity - sum of input relevance vs output score of the explained class ===
+(LRP-gamma/epsilon absorb some relevance, so the numbers need not match exactly;
+ they should have the same sign and a similar size.)
+test idx  63: output score =    14.989 | sum of input relevance =     0.674 | ratio =  0.045
+test idx 322: output score =    20.419 | sum of input relevance =     0.989 | ratio =  0.048
+test idx 318: output score =    20.194 | sum of input relevance =     0.950 | ratio =  0.047
+test idx  11: output score =    10.653 | sum of input relevance =     0.478 | ratio =  0.045
+test idx 164: output score =     2.882 | sum of input relevance =     0.127 | ratio =  0.044
+test idx  43: output score =    15.980 | sum of input relevance =     0.531 | ratio =  0.033
+test idx 101: output score =    16.950 | sum of input relevance =     0.851 | ratio =  0.050
+test idx  48: output score =    13.945 | sum of input relevance =     0.787 | ratio =  0.056
+test idx  97: output score =    14.123 | sum of input relevance =     0.799 | ratio =  0.057
+
+=== Check 2: exact duplicate images (identical resized pixels) ===
+test images with an identical copy in the training set: 251 of 394
+groups of identical images inside the test set: 56
+  idx 0 (glioma_tumor), idx 99 (glioma_tumor)
+  idx 3 (glioma_tumor), idx 4 (glioma_tumor), idx 90 (glioma_tumor)
+  idx 14 (glioma_tumor), idx 95 (glioma_tumor)
+  idx 19 (glioma_tumor), idx 96 (glioma_tumor)
+  idx 21 (glioma_tumor), idx 22 (glioma_tumor), idx 77 (glioma_tumor)
+  idx 23 (glioma_tumor), idx 56 (glioma_tumor)
+  idx 24 (glioma_tumor), idx 83 (glioma_tumor)
+  idx 25 (glioma_tumor), idx 41 (glioma_tumor)
+  idx 46 (glioma_tumor), idx 51 (glioma_tumor)
+  idx 61 (glioma_tumor), idx 62 (glioma_tumor)
+identical test images carrying DIFFERENT labels: 0
+groups of identical images inside the training set: 75
+(Near-duplicates, e.g. neighbouring slices of one patient, are NOT detected by this check.)
+
+=== Check 2b: leakage - test images that also occur in the training set ===
+test images with an identical training copy: 251 / 394 (63.7%)
+  of which the training copy carries a DIFFERENT label: 0
+  glioma_tumor: 18 of 100 test images have a training copy
+  meningioma_tumor: 106 of 115 test images have a training copy
+  no_tumor: 105 of 105 test images have a training copy
+  pituitary_tumor: 22 of 74 test images have a training copy
+  case idx  63: has an identical training copy = True
+  case idx 322: has an identical training copy = True
+  case idx 318: has an identical training copy = True
+  case idx  11: has an identical training copy = False
+  case idx 164: has an identical training copy = False
+  case idx  43: has an identical training copy = False
+  case idx 101: has an identical training copy = True
+  case idx  48: has an identical training copy = False
+  case idx  97: has an identical training copy = False
+
+--- Evaluation on the 143 test images WITHOUT an identical training copy ---
+accuracy (leak-free subset): 0.4825   |   accuracy (leaked subset): 0.9880   |   accuracy (all 394): 0.8046
+                  precision    recall  f1-score   support
+
+    glioma_tumor      0.909     0.122     0.215        82
+meningioma_tumor      0.138     0.889     0.239         9
+        no_tumor      0.000     0.000     0.000         0
+ pituitary_tumor      0.962     0.981     0.971        52
+
+        accuracy                          0.483       143
+       macro avg      0.502     0.498     0.356       143
+    weighted avg      0.880     0.483     0.492       143
+
+confusion matrix (rows = true, columns = predicted; order glioma_tumor, meningioma_tumor, no_tumor, pituitary_tumor):
+[[10 50 20  2]
+ [ 0  8  1  0]
+ [ 0  0  0  0]
+ [ 1  0  0 51]]
+leak-free false negatives (tumour called no_tumor): 21 / 143
+leak-free false positives (no_tumor called tumour): 0 / 0
+
+=== Check 3: file names of the case images ===
+test idx  63: data/brain_mri/testing\glioma_tumor\image(66).jpg
+test idx 322: data/brain_mri/testing\pituitary_tumor\image(11).jpg
+test idx 318: data/brain_mri/testing\no_tumor\image(99).jpg
+test idx  11: data/brain_mri/testing\glioma_tumor\image(19).jpg
+test idx 164: data/brain_mri/testing\meningioma_tumor\image(54).jpg
+test idx  43: data/brain_mri/testing\glioma_tumor\image(48).jpg
+test idx 101: data/brain_mri/testing\meningioma_tumor\image(10).jpg
+test idx  48: data/brain_mri/testing\glioma_tumor\image(52).jpg
+test idx  97: data/brain_mri/testing\glioma_tumor\image(98).jpg

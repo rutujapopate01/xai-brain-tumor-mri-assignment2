@@ -1,0 +1,2 @@
+False negatives (tumour predicted as no_tumor): 21 / 289
+False positives (no_tumor predicted as tumour): 0 / 105

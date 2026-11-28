@@ -1,0 +1,18 @@
+Test images without an identical training copy: 143 / 394
+Accuracy (leak-free): 0.4825
+
+                  precision    recall  f1-score   support
+
+    glioma_tumor      0.909     0.122     0.215        82
+meningioma_tumor      0.138     0.889     0.239         9
+        no_tumor      0.000     0.000     0.000         0
+ pituitary_tumor      0.962     0.981     0.971        52
+
+        accuracy                          0.483       143
+       macro avg      0.502     0.498     0.356       143
+    weighted avg      0.880     0.483     0.492       143
+
+[[10 50 20  2]
+ [ 0  8  1  0]
+ [ 0  0  0  0]
+ [ 1  0  0 51]]

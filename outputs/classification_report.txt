@@ -1,0 +1,12 @@
+Test accuracy: 0.8046
+
+                  precision    recall  f1-score   support
+
+    glioma_tumor      0.875     0.280     0.424       100
+meningioma_tumor      0.695     0.991     0.817       115
+        no_tumor      0.833     1.000     0.909       105
+ pituitary_tumor      0.972     0.946     0.959        74
+
+        accuracy                          0.805       394
+       macro avg      0.844     0.804     0.777       394
+    weighted avg      0.830     0.805     0.769       394

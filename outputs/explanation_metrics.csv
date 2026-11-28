@@ -1,0 +1,8 @@
+lrp_relevance_in_head,gradcam_in_head,lrp_top10pct_mass,gradcam_top10pct_mass,lrp_gradcam_top10_IoU,image_index,tag,true,predicted,confidence,file
+0.99195033,0.58534026,0.9787477,0.34115568,0.14188189782681285,63,correct_glioma_tumor,glioma_tumor,glioma_tumor,1.0,outputs\explain_correct_glioma_tumor_63.png
+0.9922343,0.7012125,0.87223154,0.23452587,0.0906820156385653,101,correct_meningioma_tumor,meningioma_tumor,meningioma_tumor,1.0,outputs\explain_correct_meningioma_tumor_101.png
+0.9975522,0.6442964,0.8980406,0.18622725,0.04781791605762708,318,correct_no_tumor,no_tumor,no_tumor,1.0,outputs\explain_correct_no_tumor_318.png
+0.99821275,0.84880257,0.81846064,0.28839636,0.023977145189263954,322,correct_pituitary_tumor,pituitary_tumor,pituitary_tumor,1.0,outputs\explain_correct_pituitary_tumor_322.png
+0.99165666,0.48235872,0.90272695,0.20204665,0.09970417442751181,11,wrong_1,glioma_tumor,no_tumor,0.999995231628418,outputs\explain_wrong_1_11.png
+0.9802002,0.66085315,0.87316996,0.27411804,0.054283914321707864,164,wrong_2,meningioma_tumor,no_tumor,0.9044497013092041,outputs\explain_wrong_2_164.png
+0.98994625,0.69598055,0.8732986,0.2969399,0.14435575826680222,43,wrong_3,glioma_tumor,meningioma_tumor,1.0,outputs\explain_wrong_3_43.png
